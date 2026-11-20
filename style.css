@@ -363,6 +363,14 @@ p + p { margin-top: 0; }
   line-height: 1.8;
 }
 
+.cta-hint1 {
+  margin-bottom: 12px; /* ボタンとの間。12〜16pxで調整 */
+  font-size: 14px;
+  color: #4A5568;
+  text-align: center;
+  line-height: 1.8;
+}
+
 /* ---------- CTAボタン ---------- */
 .btn-primary {
   display: block;
