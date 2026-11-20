@@ -342,6 +342,8 @@ p + p { margin-top: 0; }
   font-size: 17px;
   color: var(--color-text);
   line-height: 1.9;
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 
 .hero__lead-strong {
@@ -369,6 +371,8 @@ p + p { margin-top: 0; }
   color: #4A5568;
   text-align: center;
   line-height: 1.8;
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 
 /* ---------- CTAボタン ---------- */
@@ -1186,7 +1190,10 @@ p + p { margin-top: 0; }
   }
 
   .hero__title {
-    margin-bottom: 16px;
+  margin-bottom: 16px;
+  font-size: clamp(21px, 6vw, 28px);
+  text-wrap: balance;
+  word-break: auto-phrase;
   }
 
   .hero__lead-strong {
