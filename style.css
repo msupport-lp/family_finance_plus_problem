@@ -353,6 +353,52 @@ p + p { margin-top: 0; }
   color: var(--color-primary);
 }
 
+
+/* ---------- FV写真・実績表示 ---------- */
+.hero__visual {
+  position: relative;
+  width: 100%;
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 0;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+
+.hero__stat + .hero__stat {
+  border-left: 1px solid #E5EAF0;
+}
+
+.hero__stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #4A5568;
+  line-height: 1.4;
+}
+
+.hero__stat-value {
+  font-size: 18px;
+  font-weight: 900;
+  color: #347FCB;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
 .cta-block {
   margin-top: 22px;
 }
@@ -1173,35 +1219,103 @@ p + p { margin-top: 0; }
    ⑤ レスポンシブ上書き（md → lg → xl の順。値はここに集約する）
    ============================================================ */
 
-/* ---------- スマホ専用：767px以下のみ（例外的な max-width 指定） ----------
-   タブレット（768px〜）の見た目には影響させないため、通常の
-   min-width 上書きとは逆に、ここだけ max-width で明示的にスコープする。
-   DOM順序（画像→コピー→CTA）は維持したまま、画像の高さと余白を圧縮し、
-   ファーストビュー内にコピー・CTAができるだけ収まるようにする。 */
+/* ---------- スマホ：767px以下 ---------- */
 @media (max-width: 767px) {
-  .media-placeholder--hero,
-  .hero-image {
+  /* 画像と実績表示 */
+  .media-placeholder--hero {
     min-height: 0;
     max-height: 180px;
   }
 
+  .hero__inner {
+    position: relative;
+  }
+
+  .hero__visual,
+  .hero-image {
+    height: 150px;
+    max-height: 150px;
+  }
+
+  .hero-image {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 65%;
+  }
+
+  .hero__stats {
+    position: absolute;
+    top: 94px;
+    left: 0;
+    right: 0;
+    height: 56px;
+    padding: 0 2px;
+    border-radius: 0;
+    z-index: 3;
+    box-sizing: border-box;
+  }
+
+  .hero__stat {
+    height: 100%;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .hero__stat-label {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .hero__stat-value {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  /* FV本文・CTA */
   .hero__content {
-    padding: 24px 24px 40px;
+    padding: 16px 20px 24px;
   }
 
   .hero__title {
-  margin-bottom: 16px;
-  font-size: clamp(21px, 6vw, 28px);
-  text-wrap: balance;
-  word-break: auto-phrase;
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: clamp(22px, 5.8vw, 25px);
+    line-height: 1.3;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .hero__lead {
+    font-size: 15.5px;
+    line-height: 1.65;
   }
 
   .hero__lead-strong {
-    margin-top: 16px;
+    margin-top: 12px;
+    font-size: 17px;
   }
 
   .cta-block {
-    margin-top: 24px;
+    margin-top: 16px;
+  }
+
+  .cta-hint1 {
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .hero .cta-block .btn-primary {
+    width: 95%;
+    padding: 14px 18px;
+    font-size: 16px;
+  }
+
+  .cta-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
   }
 }
 
@@ -1289,6 +1403,34 @@ p + p { margin-top: 0; }
   .hero__title {
     font-size: 34px;
   }
+
+  /* FV写真を背景として配置 */
+  .hero__visual {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  /* 実績表示を右側のコピーエリア上部に配置 */
+  .hero__stats {
+    position: relative;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 8px 4px;
+    border-radius: 8px;
+  }
+
 }
 
 /* ---------- xl: 1280px〜（PC標準） ---------- */
@@ -1348,158 +1490,5 @@ p + p { margin-top: 0; }
 @media (min-width: 768px) {
   .sticky-cta {
     padding: 12px 24px;
-  }
-}
-
-
-/* ============================================================
-   FV改善：写真・実績表示
-   ============================================================ */
-
-/* ---------- 共通設定 ---------- */
-
-/* 写真エリア */
-.hero__visual {
-  position: relative;
-  width: 100%;
-}
-
-/* 実績表示：全幅の白い帯 */
-.hero__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: center;
-  gap: 0;
-  background: #FFFFFF;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-/* 実績の各項目 */
-.hero__stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-width: 0;
-  text-align: center;
-}
-
-.hero__stat + .hero__stat {
-  border-left: 1px solid #E5EAF0;
-}
-
-/* 実績の項目名 */
-.hero__stat-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: #4A5568;
-  line-height: 1.4;
-}
-
-/* 実績の数字 */
-.hero__stat-value {
-  font-size: 18px;
-  font-weight: 900;
-  color: #347FCB;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-
-/* ---------- スマホ：767px以下 ---------- */
-@media (max-width: 767px) {
-
-  /* 写真エリア */
-  .hero__inner {
-    position: relative;
-  }
-
-  .hero__visual,
-  .hero-image {
-    height: 180px;
-    max-height: 180px;
-  }
-
-  .hero-image {
-    display: block;
-    width: 100%;
-    object-fit: cover;
-    object-position: center 65%;
-  }
-
-  /* 実績表示：写真下端に重ねる */
-  .hero__stats {
-    position: absolute;
-    top: 124px;
-    left: 0;
-    right: 0;
-    height: 56px;
-    padding: 0 2px;
-    border-radius: 0;
-    z-index: 3;
-    box-sizing: border-box;
-  }
-
-  .hero__stat {
-    height: 100%;
-    justify-content: center;
-    gap: 3px;
-  }
-
-  .hero__stat-label {
-    font-size: 10px;
-    line-height: 1.3;
-  }
-
-  .hero__stat-value {
-    font-size: 16px;
-    line-height: 1.3;
-  }
-
-  /* 写真と文字エリアの間隔 */
-  .hero__content {
-    padding-top: 24px;
-  }
-}
-
-
-/* ---------- PC：1024px以上 ---------- */
-@media (min-width: 1024px) {
-
-  /* 写真を背景として配置 */
-  .hero__visual {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .hero-image {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    object-position: center bottom;
-  }
-
-  /* 実績表示：右側の文字エリア上部 */
-  .hero__stats {
-    position: relative;
-    width: 100%;
-    margin-bottom: 16px;
-    padding: 8px 4px;
-    border-radius: 8px;
-  }
-
-  .hero__stat-label {
-    font-size: 11px;
-  }
-
-  .hero__stat-value {
-    font-size: 18px;
   }
 }
