@@ -112,6 +112,7 @@ img {
 p + p { margin-top: 0; }
 .stack > p + p { margin-top: 0; }
 
+
 .section-title {
   font-size: 20px;
   font-weight: 900;
@@ -119,6 +120,7 @@ p + p { margin-top: 0; }
   line-height: 1.6;
   margin-bottom: 28px;
 }
+
 
 .section-title--center {
   text-align: center;
@@ -926,7 +928,7 @@ p + p { margin-top: 0; }
 
 .cta-section__hint {
   margin-top: 20px;
-  font-size: 13px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.75);
   line-height: 1.8;
 }
@@ -1039,6 +1041,12 @@ p + p { margin-top: 0; }
   font-weight: 700;
   color: var(--color-text);
   line-height: 1.6;
+}
+
+/* FAQ：質問を開いたときのフォーカス枠 */
+.faq-item__question:focus {
+  outline: 2px solid rgba(47, 128, 237, 0.5);
+  outline-offset: -2px;
 }
 
 .faq-item__arrow {
@@ -1344,6 +1352,11 @@ p + p { margin-top: 0; }
     width: 76%;
   }
 
+  /* 3つの質問カードをPCでは横3列に */
+  .l-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   /* ヒーロー：写真を背景として敷き、右側にコピーを重ねるオーバーレイ構成。
      コピー背後だけグラデーション＋ぼかし（backdrop-filter）をかけて、
      写真の内容が詰まっていても文字が読めるようにする。画像ファイル自体の加工は不要。 */
@@ -1491,4 +1504,57 @@ p + p { margin-top: 0; }
   .sticky-cta {
     padding: 12px 24px;
   }
+}
+
+/* ★ここから追加★ */
+
+/* ④ 現実セクション：スマホのカード余白調整 */
+@media (max-width: 767px) {
+  .section-reality .card {
+    padding: 20px;
+  }
+}
+
+/* ⑤ 共感セクション：スマホの吹き出し間隔 */
+@media (max-width: 767px) {
+  .section-empathy .stack--xs {
+    gap: 8px;
+  }
+}
+
+/* ⑦ サービス紹介：スマホの専任メッセージ調整 */
+@media (max-width: 767px) {
+  .section-service .callout-box {
+    padding: 20px 16px;
+    font-size: 20px;
+  }
+}
+
+/* ⑧ 無理な勧誘なし：スマホの見出し調整 */
+@media (max-width: 767px) {
+  .section-trust .section-title {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+/* 見出し内のキーワード強調 */
+.heading-accent {
+  color: var(--color-primary);
+  font-weight: 900;
+}
+
+/* ② 問題提起：見出しの意味のまとまりを維持 */
+.section-title .heading-part {
+  display: inline-block;
+}
+
+/* 中間・末尾CTA：青背景上の補足文を白に統一 */
+.cta-section .cta-hint1,
+.cta-section .cta-hint,
+.cta-section .cta-section__hint,
+.cta-final .cta-hint1,
+.cta-final .cta-hint,
+.cta-final .cta-final__note {
+  color: #ffffff;
 }
