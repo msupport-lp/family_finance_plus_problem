@@ -1314,3 +1314,39 @@ p + p { margin-top: 0; }
 .nowrap {
   white-space: nowrap;
 }
+
+/* ---------- 固定CTA ---------- */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -3px 16px rgba(0, 0, 0, 0.10);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.sticky-cta.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sticky-cta .btn-primary {
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 20px;
+  font-size: 16px;
+}
+
+/* PCでも固定CTAの幅を整える */
+@media (min-width: 768px) {
+  .sticky-cta {
+    padding: 12px 24px;
+  }
+}
