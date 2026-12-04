@@ -1558,3 +1558,11 @@ p + p { margin-top: 0; }
 .cta-final .cta-final__note {
   color: #ffffff;
 }
+
+/* 中間・末尾CTA：ボタンの折り返しを防ぐ */
+.cta-section .btn-primary,
+.cta-final .btn-primary {
+  width: 95%;
+  padding: 14px 18px;
+  font-size: 16px;
+}
