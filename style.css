@@ -1223,6 +1223,71 @@ p + p { margin-top: 0; }
   color: var(--color-text-muted);
 }
 
+/* 会社情報（全LP共通） */
+.site-footer__name {
+  display: inline-block;
+}
+
+.site-footer__company {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--color-text-light);
+}
+
+.site-footer__company-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.site-footer__info {
+  font-style: normal;
+}
+
+.site-footer__line {
+  display: block;
+}
+
+.site-footer__map {
+  display: inline-block;
+  margin: 2px 0 4px;
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__tel {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.site-footer__area {
+  margin-top: 12px;
+}
+
+.site-footer__area-label {
+  display: block;
+  font-size: 12px;
+}
+
+.site-footer__area-pref {
+  display: inline-block;
+}
+
+/* 固定CTAがフッター下端に重ならないよう余白を確保（固定CTAは最終CTA通過後に再表示されるため） */
+.site-footer {
+  padding-bottom: 110px;
+}
+
+/* PCでは電話番号を通常の文字として見せる（スマホはタップで発信） */
+@media (min-width: 768px) {
+  .site-footer__tel {
+    pointer-events: none;
+    color: inherit;
+  }
+}
+
 /* ============================================================
    ⑤ レスポンシブ上書き（md → lg → xl の順。値はここに集約する）
    ============================================================ */

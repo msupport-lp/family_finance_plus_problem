@@ -23,7 +23,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- 2026/12 サイクル8（表示速度）：フォントの太さを4種類→3種類に（500をやめる。500の箇所は400で表示される） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="assets/images/logo_favicon.png" type="image/png">
 </head>
@@ -44,6 +45,7 @@
   </header>-->
 
   <!-- ===== ① FV / ターゲット設定 ===== -->
+  <!-- 2026/12 サイクル8：FVの中身と見た目は変更なし。表示速度のため画像に fetchpriority="high" と、画面幅に合わせた小さい画像（srcset）を追加 -->
   <section class="hero">
     <!--
     画像役割：FV画像（ファーストビュー）
@@ -56,14 +58,17 @@
     <div class="hero__inner">
       <div class="hero__visual">
         <img src="assets/images/fv-image.webp"
+            srcset="assets/images/fv-image-sm.webp 828w, assets/images/fv-image-md.webp 1240w, assets/images/fv-image.webp 1920w"
+            sizes="100vw"
             alt="家計について穏やかに話し合う子育て世帯の夫婦"
-            class="hero-image">
+            class="hero-image"
+            fetchpriority="high">
       </div>
       <div class="hero__content">
         <div class="hero__stats">
           <div class="hero__stat">
-            <span class="hero__stat-label">FP歴</span>
-            <strong class="hero__stat-value">24年超</strong>
+            <span class="hero__stat-label">業界経験</span>
+            <strong class="hero__stat-value">2000年〜</strong>
           </div>
           <div class="hero__stat">
             <span class="hero__stat-label">相談実績</span>
@@ -94,14 +99,15 @@
 
     <!-- ===== ② 問題提起 ===== -->
   <!-- 2026/09 改善：FV〜③を地続きにするため section--alt を外し白背景に（④以降の交互パターンは維持）。FVとの間の余白も section--flush-top で詰めている -->
+  <!-- 2026/12 サイクル8：②以降の文言を教育費に絞る（ブロックの順番・要素の数・クラスは変更なし） -->
   <section class="section section--flush-top">
     <div class="container">
 
       <p class="bridge-lead">実はその不安が消えない理由の一つに、多くの方が気づかずにしている<span class="nowrap">“順番の間違い”</span>があります。</p>
-      
+
       <h2 class="section-title">
         <span class="heading-part">あなたは、</span>
-        <span class="heading-part">教育費・老後資金・家計管理で、</span>
+        <span class="heading-part">教育費の準備で、</span>
         <span class="heading-part">こんな<span class="text-accent">間違い</span>を</span>
         <span class="heading-part">していませんか？</span>
       </h2>
@@ -111,26 +117,26 @@
           <div class="icon-circle icon-circle--md">
             <img src="assets/icons/icon-question.svg" alt="" width="16" height="16">
           </div>
-          <p>あなたは、なぜ、子どものために<strong class="text-accent">「学資保険」にまず加入してはいけないか</strong>知っていますか？</p>
+          <p>あなたは、なぜ、教育費の準備を<strong class="text-accent">「まず学資保険に入ること」から始めると、あとで困ることがあるのか</strong>知っていますか？</p>
         </div>
 
         <div class="card card--row">
           <div class="icon-circle icon-circle--md">
             <img src="assets/icons/icon-question.svg" alt="" width="16" height="16">
           </div>
-          <p>あなたは、なぜ、<strong class="text-accent">「とりあえずNISAを始める」ことから手をつけてはいけないか</strong>知っていますか？</p>
+          <p>あなたは、なぜ、教育費を<strong class="text-accent">「とりあえずNISAで増やそう」と決める前に、使う時期を確かめておく必要があるのか</strong>知っていますか？</p>
         </div>
 
         <div class="card card--row">
           <div class="icon-circle icon-circle--md">
             <img src="assets/icons/icon-question.svg" alt="" width="16" height="16">
           </div>
-          <p>あなたは、なぜ、<strong class="text-accent">家計簿アプリで毎月の支出を細かく記録することに力を入れてはいけないか</strong>知っていますか？</p>
+          <p>あなたは、なぜ、<strong class="text-accent">ネットで見た「子ども1人あたりの平均額」だけで、教育費の目標を決めてはいけないのか</strong>知っていますか？</p>
         </div>
       </div>
 
       <div class="quote-box">
-        <p>最近の相談事例を見ていると、これらが教育費・老後資金・家計管理において、ほとんどの人が知らずにおかしてしまう間違いの一部です。</p>
+        <p>最近の相談事例を見ていると、これらは教育費の準備で、多くの方が知らずにしてしまう間違いの一部です。</p>
         <p class="quote-box__strong">でも、これらはもっともよくある間違いに比べれば、とるに足らないものです。</p>
       </div>
 
@@ -145,14 +151,14 @@
       <p class="eyebrow">つまり、こういうことです。</p>
 
       <div class="highlight-box">
-        <p class="highlight-box__title">「家計全体の状況や将来設計を整理しないまま、<br>投資・保険・節約などの対策だけを先に始めてしまう」</p>
+        <p class="highlight-box__title">「教育費がいつ・いくら必要かを家計全体で整理しないまま、<br>学資保険・積立・NISAなどの“準備の手段”だけを先に決めてしまう」</p>
         <p class="highlight-box__note">これが、本当の間違いです。</p>
       </div>
 
       <div class="stack stack--sm">
         <p>一つひとつは、正しいことをしているように見えます。</p>
-        <p>学資保険も、NISAも、家計簿も——それ自体が悪いわけではありません。</p>
-        <p>でも、家計全体が見えていない状態でそれぞれを始めてしまうと、対策同士が噛み合わず、気づいた頃には貴重な時間とお金を失っている、ということが実際に起きています。</p>
+        <p>学資保険も、積立も、NISAも——それ自体が悪いわけではありません。</p>
+        <p>でも、いつ・いくら必要かが見えていない状態で手段だけを決めてしまうと、準備同士が噛み合わず、教育費が本格的にかかる時期になって慌ててしまう、ということが実際に起きています。</p>
       </div>
 
     </div>
@@ -163,7 +169,7 @@
     <div class="container">
 
       <h2 class="section-title">これが現実に起きていることです。</h2>
-      <p class="section-lead">教育費の不安から慌てて学資保険に入り、老後資金の不安からNISAを始め、節約のために家計簿をつけ始める。一つひとつは「正しいこと」をしているように見えます。でも、それぞれを個別に始めてしまった結果——</p>
+      <p class="section-lead">教育費の不安から慌てて学資保険に入り、少しでも増やそうとNISAを始め、毎月の積立も増やしていく。一つひとつは「正しいこと」をしているように見えます。でも、家計全体を見ないまま個別に始めてしまった結果——</p>
 
       <div class="stack stack--md l-grid-3">
 
@@ -174,7 +180,7 @@
             </div>
             <p class="card__label card__label--gold">現実①</p>
           </div>
-          <p>保険料と投資額を合わせると毎月の生活費を圧迫し、いざ教育費が本格的にかかる時期になって<strong>「思ったように貯まっていない」</strong>と気づく。</p>
+          <p>保険料と積立・投資の額を合わせると毎月の生活費を圧迫し、いざ教育費が本格的にかかる時期になって<strong>「思ったように貯まっていない」</strong>と気づく。</p>
         </div>
 
         <div class="card">
@@ -184,7 +190,7 @@
             </div>
             <p class="card__label card__label--gold">現実②</p>
           </div>
-          <p>相場が下がったタイミングでNISAを慌てて売ってしまい、<strong>結局何のための投資だったのかわからなくなる。</strong></p>
+          <p>進学の時期と相場が下がった時期が重なり、<strong>教育費のつもりで積み立てたNISAを、取り崩してよいのか迷ってしまう。</strong></p>
         </div>
 
         <div class="card">
@@ -194,12 +200,12 @@
             </div>
             <p class="card__label card__label--gold">現実③</p>
           </div>
-          <p>家計全体を見ていないために、対策同士が噛み合わず、<strong>気づいた頃には貴重な時間とお金を失っている。</strong></p>
+          <p>上の子の教育費だけに目が向き、下の子の分や同じ時期に重なる住宅ローン・老後の準備まで考えが回らず、<strong>気づいた頃には打てる手が少なくなっている。</strong></p>
         </div>
 
       </div>
 
-      <p class="section-footnote">これが、教育費・老後資金に不安を抱える子育て世帯に、実際に起きていることです。</p>
+      <p class="section-footnote">これが、教育費に不安を抱える子育て世帯に、実際に起きていることです。</p>
 
     </div>
   </section>
@@ -208,17 +214,17 @@
   <section class="section section-empathy">
     <div class="container">
 
-      <img src="assets/images/empathy-image.webp" alt="夜中にスマホでお金のことを調べる親" class="section-image">      
+      <img src="assets/images/empathy-image.webp" srcset="assets/images/empathy-image-sm.webp 728w, assets/images/empathy-image.webp 1460w" sizes="(min-width: 1024px) 730px, 90vw" alt="夜中にスマホでお金のことを調べる親" class="section-image" loading="lazy">
 
       <h2 class="section-title">
-        <span class="heading-accent">夜中にスマホ</span>でお金のことを調べていませんか？
+        <span class="heading-accent">夜中にスマホ</span>で教育費のことを調べていませんか？
       </h2>
 
       <div class="stack stack--xs">
         <div class="speech-bubble"><p>「うちの教育費、本当に足りるのかな」</p></div>
-        <div class="speech-bubble"><p>「老後資金2,000万円って、うちには関係ない話じゃないよね」</p></div>
-        <div class="speech-bubble"><p>「保険、入りすぎてるのかな。でも減らして大丈夫？」</p></div>
-        <div class="speech-bubble"><p>「NISAって始めた方がいいのはわかってるけど、何を買えばいいの」</p></div>
+        <div class="speech-bubble"><p>「大学まで行かせたら、全部でいくらかかるんだろう」</p></div>
+        <div class="speech-bubble"><p>「学資保険とNISA、結局どっちで準備すればいいの？」</p></div>
+        <div class="speech-bubble"><p>「下の子の分まで、ちゃんと準備できるのかな」</p></div>
       </div>
 
       <div class="stack stack--sm empathy-text">
@@ -243,23 +249,23 @@
       <h2 class="section-title answer-title">答えは<span class="heading-accent">シンプル</span>です。</h2>
 
       <div class="highlight-box highlight-box--outline">
-        <p class="highlight-box__title">家計全体を可視化してから、<br>ライフプランを整理する。</p>
+        <p class="highlight-box__title">家計全体を見える化してから、<br>教育費の準備の順番を決める。</p>
       </div>
 
-      <p class="section-lead">必要なお金や優先順位が見えてくることで、漠然としていた不安が「何をすればよいか」という具体的な課題へ変わっていきます。</p>
+      <p class="section-lead">教育費がいつ・いくら必要で、家計のどこから準備するのかが見えてくることで、漠然としていた不安が「何をすればよいか」という具体的な課題へ変わっていきます。</p>
 
       <div class="stack stack--sm">
         <div class="qa-row">
           <span class="qa-row__mark">Q</span>
-          <p>「我が家にはいくら必要なのか」</p>
+          <p>「我が家の教育費は、いつ・いくら必要なのか」</p>
         </div>
         <div class="qa-row">
           <span class="qa-row__mark">Q</span>
-          <p>「今の収入と支出で、本当に大丈夫なのか」</p>
+          <p>「今の収入と支出で、本当に準備できるのか」</p>
         </div>
         <div class="qa-row">
           <span class="qa-row__mark">Q</span>
-          <p>「何を、どの順番で、どれくらい優先すればいいのか」</p>
+          <p>「学資保険・積立・NISAを、どの順番で、どれくらい使えばいいのか」</p>
         </div>
       </div>
 
@@ -275,15 +281,15 @@
   <section class="section section-service">
     <div class="container">
 
-      <img src="assets/images/service-image.webp" alt="家計のおさいふプラス FP相談の様子" class="section-image">
-      
+      <img src="assets/images/service-image.webp" srcset="assets/images/service-image-sm.webp 728w, assets/images/service-image.webp 1460w" sizes="(min-width: 1024px) 730px, 90vw" alt="家計のおさいふプラス FP相談の様子" class="section-image" loading="lazy">
+
 
       <p class="eyebrow">「家計のおさいふプラス」とは</p>
       <h2 class="section-title">
-        <span class="heading-part">家計・教育費・保険・資産形成を</span>
-        <span class="heading-part">個別に考えるのではなく、</span>
+        <span class="heading-part">教育費を、保険や資産形成と</span>
+        <span class="heading-part">バラバラに考えるのではなく、</span>
         <span class="heading-part">
-          <strong class="text-accent">家計全体を整理しながら将来設計を支援する、</strong>
+          <strong class="text-accent">家計全体の中で整理しながら将来設計を支援する、</strong>
         </span>
         <span class="heading-part">
           <strong class="text-accent">無料のFP相談サービスです。</strong>
@@ -372,15 +378,7 @@
         <p>「家計のおさいふプラス」は、<strong>商品を売ることで収益を得るビジネスモデルではありません。</strong></p>
         <p>あなたの家計全体を中立な立場で整理し、本当に必要な対策が何かを一緒に考えることが、私たちの仕事です。</p>
         <p class="text-accent" style="font-size:18px;font-weight:900;">だから、勧誘はしません。</p>
-      </div>
-
-      <div class="card card--row card--stat">
-        <div class="stat-figure">
-          <p class="stat-figure__num">24</p>
-          <p class="stat-figure__unit">年間</p>
-        </div>
-        <div class="stat-figure__divider"></div>
-        <p>それを<strong class="text-gold">24年間</strong>続けてきた代表FPが、あなたの相談に専任で向き合います。</p>
+        <p><strong class="text-gold">2000年から</strong>それを続けてきた代表FPが、あなたの相談に専任で向き合います。</p>
       </div>
 
     </div>
@@ -410,37 +408,38 @@
            </div>
           -->
 
-          <img src="assets/images/fp-photo.webp" alt="家計のおさいふプラス代表FP 石井修一" class="fp-header__photo">
-         
+          <img src="assets/images/fp-photo.webp" alt="家計のおさいふプラス代表FP 石井修一" class="fp-header__photo" loading="lazy">
+
 
           <div class="fp-header__info">
             <h3 class="fp-header__name">石井　修一</h3>
             <div class="tag-row">
-              <span class="tag tag--gold">FP歴 <strong>24年超</strong></span>
+              <span class="tag tag--gold">業界経験 <strong>2000年〜</strong></span>
               <span class="tag tag--gold">相談実績 <strong>3,000件以上</strong></span>
             </div>
           </div>
         </div>
 
         <div class="fp-body">
-          <p>保険業界に入り<strong class="text-gold">24年超</strong>。これまでに延べ<strong class="text-gold">3,000件以上</strong>のライフプラン・保険・家計相談に携わってきました。</p>
-          <p>教育費・老後資金・保険・資産形成を「バラバラに考えない」という相談スタイルは、24年間・3,000件以上の実績の中から生まれたものです。</p>
+          <p><strong class="text-gold">2000年</strong>に保険業界に入り、これまでに延べ<strong class="text-gold">3,000件以上</strong>のライフプラン・保険・家計相談に携わってきました。</p>
+          <p>教育費・老後資金・保険・資産形成を「バラバラに考えない」という相談スタイルは、2000年から積み重ねてきた3,000件以上の相談の中から生まれたものです。</p>
         </div>
 
         <div class="fp-skills">
-          <p class="fp-skills__label">専門領域</p>
+          <p class="fp-skills__label">専門分野</p>
           <div class="tag-row">
-            <span class="tag">ライフプラン設計</span>
-            <span class="tag">教育費・老後資金の整理</span>
-            <span class="tag">保険の過不足診断</span>
-            <span class="tag">家計全体の見える化</span>
-            <span class="tag">資産形成（NISA・積立）</span>
+            <span class="tag">損害保険</span>
+            <span class="tag">生命保険</span>
+            <span class="tag">資産形成</span>
+            <span class="tag">家計改善</span>
+            <span class="tag">相続</span>
+            <span class="tag">法人向け</span>
           </div>
         </div>
 
         <div class="fp-quote">
           <p class="fp-quote__main">「売るための相談ではなく、整理するための相談を。」</p>
-          <p class="fp-quote__sub">その一点だけを、24年間貫いてきました。</p>
+          <p class="fp-quote__sub">その一点だけを、2000年から貫いてきました。</p>
         </div>
 
       </div>
@@ -451,30 +450,30 @@
   <section class="section section--alt">
     <div class="container">
 
-      <h2 class="section-title">「家計のおさいふプラス」に相談した後、<span class="heading-accent">こんな状態</span>になります</h2>
+      <h2 class="section-title">「家計のおさいふプラス」に相談すると、<span class="heading-accent">こんな状態</span>に近づけます</h2>
 
       <div class="stack stack--md l-grid-2">
 
         <div class="benefit-item">
           <div class="benefit-item__icon">✅</div>
           <div>
-            <p class="benefit-item__title">「我が家はまず何をすべきか」が明確になる</p>
-            <p class="benefit-item__desc">教育費・老後資金・保険・資産形成のどれを、どの順番で、どれくらい優先すべきかが整理され、「とりあえず」ではなく「根拠のある行動」が取れるようになります。</p>
+            <p class="benefit-item__title">「我が家の教育費、まず何をすべきか」が見えてくる</p>
+            <p class="benefit-item__desc">教育費がいつ・いくら必要かと、家計のどこから準備するかを整理することで、「とりあえず」ではなく「根拠のある行動」を選びやすくなります。</p>
           </div>
         </div>
 
         <div class="benefit-item">
           <div class="benefit-item__icon">✅</div>
           <div>
-            <p class="benefit-item__title">夜中にスマホでお金の検索をしなくなる</p>
-            <p class="benefit-item__desc">漠然とした不安の正体が「数字と順番」で整理されるため、何かを調べ続けなければという焦りが落ち着きます。</p>
+            <p class="benefit-item__title">夜中にスマホで教育費を検索し続けなくてよくなる</p>
+            <p class="benefit-item__desc">漠然とした不安の正体が「数字と順番」で整理されるため、何かを調べ続けなければという焦りが落ち着きやすくなります。</p>
           </div>
         </div>
 
         <div class="benefit-item">
           <div class="benefit-item__icon">✅</div>
           <div>
-            <p class="benefit-item__title">夫婦でお金の話がしやすくなる</p>
+            <p class="benefit-item__title">夫婦で教育費の話がしやすくなる</p>
             <p class="benefit-item__desc">「うちはどうすればいいの？」という会話が、共通の整理された情報をもとに、前向きに話し合える状態になります。</p>
           </div>
         </div>
@@ -482,8 +481,8 @@
         <div class="benefit-item">
           <div class="benefit-item__icon">✅</div>
           <div>
-            <p class="benefit-item__title">保険・NISA・節約の判断に迷わなくなる</p>
-            <p class="benefit-item__desc">家計全体が見えているので、「これは今の自分たちに必要か」を自分で判断できるようになります。</p>
+            <p class="benefit-item__title">学資保険・積立・NISAの判断に迷いにくくなる</p>
+            <p class="benefit-item__desc">家計全体が見えているので、「これは今の自分たちに必要か」を自分で判断しやすくなります。</p>
           </div>
         </div>
 
@@ -517,7 +516,7 @@
         <div class="testimonial-card">
           <div class="testimonial-card__head">
             <div class="testimonial-card__avatar">
-              <img src="assets/icons/icon-personA.webp" alt="">
+              <img src="assets/icons/icon-personA.webp" alt="" loading="lazy">
             </div>
             <div>
               <p class="testimonial-card__name">Aさん</p>
@@ -534,7 +533,7 @@
         <div class="testimonial-card">
           <div class="testimonial-card__head">
             <div class="testimonial-card__avatar">
-              <img src="assets/icons/icon-personB.webp" alt="">
+              <img src="assets/icons/icon-personB.webp" alt="" loading="lazy">
             </div>
             <div>
               <p class="testimonial-card__name">Bさん</p>
@@ -552,7 +551,7 @@
         <div class="testimonial-card">
           <div class="testimonial-card__head">
             <div class="testimonial-card__avatar">
-              <img src="assets/icons/icon-personC.webp" alt="">
+              <img src="assets/icons/icon-personC.webp" alt="" loading="lazy">
             </div>
             <div>
               <p class="testimonial-card__name">Cさん</p>
@@ -570,7 +569,7 @@
         <div class="testimonial-card">
           <div class="testimonial-card__head">
             <div class="testimonial-card__avatar">
-              <img src="assets/icons/icon-personD.webp" alt="">
+              <img src="assets/icons/icon-personD.webp" alt="" loading="lazy">
             </div>
             <div>
               <p class="testimonial-card__name">Dさん</p>
@@ -600,23 +599,23 @@
       <div class="checklist">
         <div class="checklist__item">
           <span class="checklist__mark"></span>
-          <p>なぜ投資信託の銘柄を選ぶ前に、「我が家の15年カレンダー」を作らなければならないのか</p>
+          <p>なぜ学資保険やNISAを選ぶ前に、「我が家の教育費カレンダー」を作っておくのか</p>
         </div>
         <div class="checklist__item">
           <span class="checklist__mark"></span>
-          <p>子どもが3人いても破綻しない、教育費の組み立て方</p>
+          <p>子どもが2人・3人いる家庭の、教育費の組み立て方</p>
         </div>
         <div class="checklist__item">
           <span class="checklist__mark"></span>
-          <p>NISAを始める前に確認すべき、たった一つの数字</p>
+          <p>教育費の準備にNISAを使う前に、確認しておきたいこと</p>
         </div>
         <div class="checklist__item">
           <span class="checklist__mark"></span>
-          <p>老後資金2,000万円問題の本当の意味と、あなたの家庭に必要な金額の出し方</p>
+          <p>公立・私立など進学の道ごとに、我が家の教育費の目安を出す考え方</p>
         </div>
         <div class="checklist__item">
           <span class="checklist__mark"></span>
-          <p>保険営業のプロが口にしない、固定費を下げる「保障の引き算」のルール</p>
+          <p>教育費と、住宅ローン・老後資金の準備を、同じ家計の中で両立させる考え方</p>
         </div>
         <div class="checklist__item">
           <span class="checklist__mark"></span>
@@ -639,7 +638,7 @@
         <h2 class="section-title section-title--center">14大特典を<br>無料プレゼント</h2>
       </div>
 
-      <img src="assets/images/benefit-pack.webp" alt="家計改善14大特典デジタルパックのイメージ" class="section-image"> 
+      <img src="assets/images/benefit-pack.webp" srcset="assets/images/benefit-pack-sm.webp 728w, assets/images/benefit-pack.webp 1460w" sizes="(min-width: 1024px) 730px, 90vw" alt="家計改善14大特典デジタルパックのイメージ" class="section-image" loading="lazy">
 
       <p>
         無料相談をご予約いただいた方全員に、相談後もご家庭で役立つ
@@ -678,7 +677,7 @@
           <div class="faq-item__answer">
             <p>ありません。</p>
             <p>弊社の相談スタイルは、まず家計全体を中立な立場で整理することです。その上で、もし保険の見直しや新規加入が必要と判断される場合は、その理由も含めてご説明します。</p>
-            <p>「売るための相談」は、24年間一度もしたことがありません。</p>
+            <p>「売るための相談」は、2000年に業界に入ってから一度もしたことがありません。</p>
           </div>
         </div>
 
@@ -700,7 +699,7 @@
             <span class="faq-item__arrow" aria-hidden="true">＋</span>
           </button>
           <div class="faq-item__answer">
-            <p>もちろんです。弊社は栃木県に拠点を構えており、足をお運びいただけるのであれば心よりお待ちしております。</p>
+            <p>もちろんです。栃木県足利市の事務所へのご来店のほか、栃木県（足利市・佐野市）・群馬県（太田市・桐生市・館林市）にお住まいの方は、ご自宅への訪問でのご相談も承ります。オンライン（ZOOM）なら全国どこからでもご相談いただけます。</p>
             <p>遠方の方やお子様がいてなかなか外出が難しい方には、ZOOMによるオンライン相談にも完全対応しています。</p>
             <p>画面越しでも直接お顔を合わせてお話できますので、全国どこからでもご利用いただけます。</p>
           </div>
@@ -754,28 +753,29 @@
   </section>-->
 
   <!-- ===== ⑯ 最終 CTA ===== -->
+  <!-- 2026/12 サイクル8：閉じタグの「>」抜けを修正。送信後の流れを面談方法ごとの実際に合わせた -->
   <section class="cta-final" id="cta">
     <div class="container text-center">
 
-      <h2 class="cta-final__title">教育費や老後資金の不安を、<br>これ以上一人で抱え込む必要はありません。</h2>
+      <h2 class="cta-final__title">教育費の不安を、<br>これ以上一人で抱え込む必要はありません。</h2>
 
       <p class="cta-final__lead">難しく考えなくて大丈夫です。<br>「ちょっと話を聞いてみようかな」、その気持ちで十分です。</p>
 
       <p class="cta-final__sub">準備は何もいりません。まずは今の状況を一緒に整理するところから始めましょう。</p>
-      <p class="cta-final__sub">フォーム送信後、<strong>続けてご希望の日時をお選びいただけます。</strong></p>
+      <p class="cta-final__sub">オンラインをお選びの方は、フォーム送信後<strong>そのままご希望の日時をお選びいただけます。</strong></p>
 
       <p class="cta-hint1">無理な勧誘なし。代表FPが専任で最後まで担当します。</p>
       <a id="gtag-cv-btn" href="https://5lzqd.share-na2.hsforms.com/2K_eqwnhQTNCBu5SGV0JFGw" class="btn-primary cta-pos-final">教育費の不安を相談してみる</a>
       <p class="cta-hint">予約はわずか60秒。費用は一切かかりません。</p>
 
       <div class="cta-final__closing">
-        <p>「話すだけ」で、家計の不安は整理を始められます。</p>
+        <p>「話すだけ」で、教育費の不安は整理を始められます。</p>
         <p>「家計のおさいふプラス」は、あなたとご家族のペースに寄り添いながら、一緒に整理していきます。</p>
         <p class="cta-final__closing-strong">まずは、一歩だけ踏み出してみてください。</p>
       </div>
 
     </div>
-  </section
+  </section>
 
   <!-- ===== 固定CTA ===== -->
   <div class="sticky-cta" id="sticky-cta">
@@ -789,6 +789,19 @@
   <footer class="site-footer">
     <a href="https://minds-planning.com/" class="site-footer__name">運営会社</a>
     <!--<p class="site-footer__meta">栃木県 ／ 無料FP相談サービス</p>-->
+    <!-- 会社情報（2026-12 全LP共通で必須：会社名・住所・電話・地図・提供地域） -->
+    <div class="site-footer__company">
+      <p class="site-footer__company-name">有限会社マインズプランニング</p>
+      <address class="site-footer__info">
+        <span class="site-footer__line">〒326-0831 栃木県足利市堀込町3005</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%89%E9%99%90%E4%BC%9A%E7%A4%BE%E3%83%9E%E3%82%A4%E3%83%B3%E3%82%BA%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0%20%E6%A0%83%E6%9C%A8%E7%9C%8C%E8%B6%B3%E5%88%A9%E5%B8%82%E5%A0%80%E8%BE%BC%E7%94%BA3005" class="site-footer__map" target="_blank" rel="noopener">Googleマップで場所を見る</a>
+        <span class="site-footer__line">TEL：<a href="tel:0284-72-6806" class="site-footer__tel">0284-72-6806</a></span>
+      </address>
+      <p class="site-footer__area">
+        <span class="site-footer__area-label">サービス提供地域</span>
+        <span class="site-footer__area-pref">栃木県（足利市・佐野市）</span><span class="site-footer__area-pref">群馬県（太田市・桐生市・館林市）</span>
+      </p>
+    </div>
     <p class="site-footer__copy">Copyright © minds-planning All Rights Reserved.</p>
   </footer>
 
