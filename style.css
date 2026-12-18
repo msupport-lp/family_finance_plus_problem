@@ -728,6 +728,7 @@ p + p { margin-top: 0; }
   font-weight: 500;
   padding: 6px 14px;
   border-radius: 20px;
+  white-space: nowrap;
 }
 
 .tag--gold {
